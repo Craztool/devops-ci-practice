@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+	brancges:
+	  -main
+  pull_request:
+jobs:
+  basic-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chekout repository
+      - uses: actions/chekout@v4
+      
+      - name: Show files
+      - run: ls -la
+       
+      - name: Check Python version
+      - run: python3 --version
+      
+      - name: Basic shell check
+      - echo "CI pipeline works"
+    
